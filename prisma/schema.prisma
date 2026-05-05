@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Blog {
+  blog_id                  String  @id @default(uuid())
+  blog_title               String  @unique
+  blog_short_description   String
+  blog_content             String
+  blog_created_by          String
+  blog_created_profile_url String
+  is_public                Boolean @default(false)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
